@@ -18,11 +18,13 @@ public class ReservaController {
         this.reservaService = reservaService;
     }
 
+    //TRAER TODOS
     @GetMapping
     public List<Reserva> verTodos() {
         return reservaService.traerTodos();
     }
 
+    //TRAER UNO
     @GetMapping("/{id}")
     public ResponseEntity<Reserva> verUno(@PathVariable int id) {
         return reservaService.traerUno(id)
@@ -30,12 +32,14 @@ public class ReservaController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    //GUARDAR
     @PostMapping
     public ResponseEntity<Reserva> guardar(@RequestBody Reserva reserva) {
         Reserva nuevaReserva = reservaService.guardar(reserva);
         return new ResponseEntity<>(nuevaReserva, HttpStatus.CREATED);
     }
 
+    //ELIMINAR
     @DeleteMapping("/{id}")
     public ResponseEntity<Reserva> eliminar(@PathVariable int id) {
         if (reservaService.eliminar(id)) {

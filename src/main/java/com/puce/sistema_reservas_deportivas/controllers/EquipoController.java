@@ -18,11 +18,13 @@ public class EquipoController {
         this.equipoService = equipoService;
     }
 
+    //TRAER TODOS
     @GetMapping
     public List<Equipo> verTodos() {
         return equipoService.traerTodos();
     }
 
+    //TRAER UNO
     @GetMapping("/{id}")
     public ResponseEntity<Equipo> verUno(@PathVariable int id) {
         return equipoService.traerUno(id)
@@ -30,12 +32,14 @@ public class EquipoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    //GUARDAR
     @PostMapping
     public ResponseEntity<Equipo> guardar(@RequestBody Equipo equipo) {
         Equipo nuevoEquipo = equipoService.guardar(equipo);
         return new ResponseEntity<>(nuevoEquipo, HttpStatus.CREATED);
     }
 
+    //ELIMINAR
     @DeleteMapping("/{id}")
     public ResponseEntity<Equipo> eliminar(@PathVariable int id) {
         if (equipoService.eliminar(id)) {

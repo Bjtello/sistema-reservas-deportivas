@@ -16,8 +16,8 @@ public class Campeonato {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String nombre;
-    private String modalidad; // FUTBOL_6, FUTBOL_7, FUTBOL_8
-    private int cupoMaximo; // 12 o 16
+    private String modalidad; 
+    private int cupoMaximo; 
     private LocalDate fechaInicio;
     private double costoInscripcion;
     private double montoGarantia;
