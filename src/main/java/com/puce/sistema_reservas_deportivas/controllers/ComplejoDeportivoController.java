@@ -1,7 +1,7 @@
 package com.puce.sistema_reservas_deportivas.controllers;
 
-import com.puce.sistema_reservas_deportivas.model.ComplejoDeportivo;
-import com.puce.sistema_reservas_deportivas.service.ComplejoDeportivoService;
+import com.puce.sistema_reservas_deportivas.models.ComplejoDeportivo;
+import com.puce.sistema_reservas_deportivas.services.ComplejoDeportivoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,50 +13,36 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class ComplejoDeportivoController {
 
-    private final ComplejoDeportivoService complejoService;
+    private final ComplejoDeportivoService complejoDeportivoService;
 
     public ComplejoDeportivoController(ComplejoDeportivoService complejoService) {
-        this.complejoService = complejoService;
+        this.complejoDeportivoService = complejoService;
     }
 
     @GetMapping
     public List<ComplejoDeportivo> verTodos() {
-        return complejoService.traerTodos();
+        return complejoDeportivoService.traerTodos();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ComplejoDeportivo> verUno(@PathVariable int id) {
-        return complejoService.traerUno(id)
+        return complejoDeportivoService.traerUno(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<?> guardar(@RequestBody ComplejoDeportivo complejo) {
-        try {
-            ComplejoDeportivo nuevo = complejoService.guardar(complejo);
-            return new ResponseEntity<>(nuevo, HttpStatus.CREATED);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(@PathVariable int id, @RequestBody ComplejoDeportivo complejo) {
-        try {
-            return complejoService.actualizar(id, complejo)
-                    .map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.notFound().build());
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<ComplejoDeportivo> guardar(@RequestBody ComplejoDeportivo complejo) {
+        ComplejoDeportivo nuevo = complejoDeportivoService.guardar(complejo);
+        return new ResponseEntity<>(nuevo, HttpStatus.CREATED)
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable int id) {
-        if (complejoService.eliminar(id)) {
+    public ResponseEntity<ComplejoDeportivo> eliminar(@PathVariable int id) {
+        if (complejoDeportivoService.eliminar(id)) {
             return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
     }
 }
