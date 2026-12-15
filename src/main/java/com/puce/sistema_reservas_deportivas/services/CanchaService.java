@@ -1,7 +1,9 @@
-package com.puce.sistema_reservas_deportivas.service;
+package com.puce.sistema_reservas_deportivas.services;
 
 import com.puce.sistema_reservas_deportivas.models.Cancha;
+import com.puce.sistema_reservas_deportivas.models.Cliente;
 import com.puce.sistema_reservas_deportivas.repository.CanchaRepository;
+import com.puce.sistema_reservas_deportivas.repository.ClienteRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -9,51 +11,35 @@ import java.util.Optional;
 
 @Service
 public class CanchaService {
-    private final CanchaRepository canchaRepository;
+
+    private CanchaRepository canchaRepository;
 
     public CanchaService(CanchaRepository canchaRepository) {
         this.canchaRepository = canchaRepository;
     }
 
+    // TRAER TODOS
     public List<Cancha> traerTodos() {
         return canchaRepository.findAll();
     }
 
+    // TRAER UNO
     public Optional<Cancha> traerUno(int id) {
         return canchaRepository.findById(id);
     }
 
-    // Consultas Fase 5 y 6
-    public List<Cancha> traerPorComplejo(int complejoId) {
-        return canchaRepository.findByComplejoDeportivoId(complejoId);
-    }
-
-    public List<Cancha> traerDisponibles() {
-        return canchaRepository.findByDisponibleTrue();
-    }
-
+    // GUARDAR
     public Cancha guardar(Cancha cancha) {
         return canchaRepository.save(cancha);
     }
 
-    public Optional<Cancha> actualizar(int id, Cancha datos) {
-        return canchaRepository.findById(id).map(existente -> {
-            existente.setNombre(datos.getNombre());
-            existente.setTipoSuperficie(datos.getTipoSuperficie());
-            existente.setCapacidad(datos.getCapacidad());
-            existente.setTarifaDiurna(datos.getTarifaDiurna());
-            existente.setTarifaNocturna(datos.getTarifaNocturna());
-            existente.setDisponible(datos.isDisponible());
-            existente.setComplejoDeportivo(datos.getComplejoDeportivo());
-            return canchaRepository.save(existente);
-        });
-    }
-
+    // ELIMINAR
     public boolean eliminar(int id) {
         if (canchaRepository.existsById(id)) {
             canchaRepository.deleteById(id);
             return true;
+        } else {
+            return false;
         }
-        return false;
     }
 }
