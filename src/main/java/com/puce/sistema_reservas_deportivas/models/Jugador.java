@@ -1,9 +1,6 @@
 package com.puce.sistema_reservas_deportivas.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -14,8 +11,15 @@ public class Jugador {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String nombres;
+
+    @Column(unique = true)
     private String cedula;
+
     private boolean esArquero = false;
     private int fechasSuspension = 0;
     private boolean activo = true;
+
+    @ManyToOne
+    @JoinColumn(name = "equipo_id", nullable = false)
+    private Equipo equipo;
 }

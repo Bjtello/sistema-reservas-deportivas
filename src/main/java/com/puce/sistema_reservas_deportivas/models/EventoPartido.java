@@ -1,9 +1,6 @@
 package com.puce.sistema_reservas_deportivas.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -17,4 +14,12 @@ public class EventoPartido {
     private int minuto;
     private double multaGenerada = 0.0;
     private boolean multaPagada = false;
+
+    @ManyToOne
+    @JoinColumn(name = "partido_id", nullable = false)
+    private Partido partido;
+
+    @ManyToOne
+    @JoinColumn(name = "jugador_id", nullable = false)
+    private Jugador jugador;
 }
